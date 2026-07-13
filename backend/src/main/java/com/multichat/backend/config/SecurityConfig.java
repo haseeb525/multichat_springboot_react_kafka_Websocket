@@ -28,6 +28,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll() // Signup/Login handles are public
                 .requestMatchers("/ws-support/**").permitAll() // WebSocket initial handshakes are public
+                .requestMatchers("/error").permitAll()        // <-- Added this line to allow validation error responses
                 .anyRequest().authenticated() // Baki saari APIs secured rahengi
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // No session storage on server
