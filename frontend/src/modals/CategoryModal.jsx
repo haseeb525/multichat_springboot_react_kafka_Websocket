@@ -2,9 +2,9 @@ const CategoryModal = ({ isOpen, onClose, onSelect }) => {
   if (!isOpen) return null;
 
   const categories = [
-    { id: 'TECH', name: 'Technical Support', desc: 'Server, runtime, and deployment bugs.', icon: '🛠️', color: 'hover:border-indigo-500 hover:bg-indigo-50/30' },
+    { id: 'TECH', name: 'Technical Support', desc: 'Server, runtime, and deployment bugs.', icon: '⚙︎', color: 'hover:border-indigo-500 hover:bg-indigo-50/30' },
     { id: 'BILLING', name: 'Billing & Invoices', desc: 'Subscriptions, upgrades, and payment histories.', icon: '💳', color: 'hover:border-emerald-500 hover:bg-emerald-50/30' },
-    { id: 'ACCOUNT', name: 'Account & Security', desc: 'Access control, passwords, and profile credentials.', icon: '🔐', color: 'hover:border-amber-500 hover:bg-amber-50/30' }
+    { id: 'ACCOUNT', name: 'Account & Security', desc: 'Access control, passwords, and profile credentials.', icon: '🔒︎', color: 'hover:border-amber-500 hover:bg-amber-50/30' }
   ];
 
   return (

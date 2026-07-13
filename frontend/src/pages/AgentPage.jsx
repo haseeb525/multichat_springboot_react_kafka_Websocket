@@ -70,7 +70,7 @@ const AgentPage = ({ user, logout, chatHook }) => {
                 onClick={() => refreshAgentDashboard(selectedCategory, 'OPEN')}
                 className="text-[10px] font-bold text-indigo-600 hover:underline"
               >
-                🔄 Sync
+                🗘 Sync
               </button>
             </div>
 

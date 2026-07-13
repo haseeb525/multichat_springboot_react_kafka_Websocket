@@ -32,7 +32,7 @@ export const useChat = (user) => {
   }, []);
 
   // Initialize Global WebSocket Engine Connection
-  // 🚀 FIX 3: Dependency altered to user?.email to block connection tearing down on object references modifications
+  // FIX 3: Dependency altered to user?.email to block connection tearing down on object references modifications
   useEffect(() => {
     if (!user?.email) return;
 
@@ -73,7 +73,7 @@ export const useChat = (user) => {
       clearRoomSubscription();
       const roomSub = stompService.subscribe(`/topic/room.${room.roomId}`, (newMsg) => {
         setMessages((prev) => {
-          // 🚀 FIX 4: Secure robust dynamic runtime tracking identity block
+          //  FIX 4: Secure robust dynamic runtime tracking identity block
           const msgId = newMsg.id || `msg-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`;
           
           // Only drop if unique ID matches (Prevents raw content false-positives blocks)

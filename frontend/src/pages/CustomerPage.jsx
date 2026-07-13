@@ -55,7 +55,7 @@ const CustomerPage = ({ user, logout, chatHook }) => {
       <main className="flex-1 flex flex-col max-w-4xl w-full mx-auto p-4 md:p-6 justify-center">
         {!currentRoom ? (
           <div className="text-center bg-white p-8 md:p-12 rounded-2xl shadow-md border border-gray-100 max-w-md mx-auto">
-            <span className="text-4xl">👋</span>
+            <span className="text-4xl">✋︎</span>
             <h3 className="text-lg font-bold text-gray-800 mt-3">How can we assist you today?</h3>
             <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">
               Connect immediately to our agent dispatch networks by choosing a department.
@@ -75,7 +75,7 @@ const CustomerPage = ({ user, logout, chatHook }) => {
               </div>
               <div className="text-right">
                 <p className="text-xs font-semibold text-slate-300">
-                  {currentRoom.agentEmail ? `Agent: ${currentRoom.agentEmail}` : '🔍 Waiting for agent...'}
+                  {currentRoom.agentEmail ? `Agent: ${currentRoom.agentEmail}` : '⌕ Waiting for agent...'}
                 </p>
                 <button 
                   onClick={() => setCurrentRoom(null)} 
@@ -91,7 +91,7 @@ const CustomerPage = ({ user, logout, chatHook }) => {
                 <p className="text-xs text-center text-gray-400 py-6">Loading secure log transcripts...</p>
               ) : sanitizedMessages.length === 0 ? (
                 <div className="text-center py-12 text-gray-400 text-xs">
-                  🔒 Secure channel open. Type a message below to log ticket details.
+                  🔒︎ Secure channel open. Type a message below to log ticket details.
                 </div>
               ) : (
                 sanitizedMessages.map((msg) => (

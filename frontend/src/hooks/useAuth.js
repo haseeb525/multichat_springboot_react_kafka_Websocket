@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { loginAPI, signupAPI } from '../services/api';
 
 export const useAuth = () => {
-  // 🚀 Lazy Initialization: Pehle hi render par localStorage se user utha lo
+  // Lazy Initialization: Pehle hi render par localStorage se user utha lo
   // Is se useEffect ke andar synchronous setState ka error 100% khatam ho jayega!
   const [user, setUser] = useState(() => {
     const savedToken = localStorage.getItem('token');
@@ -43,7 +43,7 @@ export const useAuth = () => {
     } catch (err) {
       const errMsg = err.response?.data || 'Sign in failed. Invalid credentials.';
       setError(errMsg);
-      // ✅ ESLint Fix: Attaching the 'cause' to preserve original caught error context
+      // ESLint Fix: Attaching the 'cause' to preserve original caught error context
       throw new Error(errMsg, { cause: err });
     } finally {
       setLoading(false);
@@ -60,7 +60,7 @@ export const useAuth = () => {
     } catch (err) {
       const errMsg = err.response?.data || 'Signup failed. Email might already exist.';
       setError(errMsg);
-      // ✅ ESLint Fix: Attaching the 'cause' here too
+      // ESLint Fix: Attaching the 'cause' here too
       throw new Error(errMsg, { cause: err });
     } finally {
       setLoading(false);
